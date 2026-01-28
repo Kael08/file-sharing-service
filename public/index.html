@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Sharing Service</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 File Sharing Service</h1>
+            <p class="subtitle">Загрузите файл и получите временную ссылку на скачивание</p>
+        </header>
+
+        <div class="auth-section" id="authSection">
+            <h2>Авторизация</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Имя пользователя:</label>
+                    <input type="text" id="username" name="username" required value="admin">
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password" required value="admin123">
+                </div>
+                <button type="submit" class="btn btn-primary">Войти</button>
+            </form>
+            <div id="authError" class="error-message"></div>
+        </div>
+
+        <div class="main-section" id="mainSection" style="display: none;">
+            <div class="user-info">
+                <span>Вы вошли как: <strong id="currentUser"></strong></span>
+                <button id="logoutBtn" class="btn btn-secondary">Выйти</button>
+            </div>
+
+            <div class="upload-section">
+                <h2>Загрузка файла</h2>
+                <form id="uploadForm">
+                    <div class="form-group">
+                        <label for="fileInput" class="file-label">
+                            <span class="file-label-text">Выберите файл</span>
+                            <input type="file" id="fileInput" name="file" required>
+                        </label>
+                        <div id="fileName" class="file-name"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="uploadBtn">Загрузить файл</button>
+                </form>
+
+                <div id="uploadStatus" class="status-message"></div>
+                <div id="uploadError" class="error-message"></div>
+
+                <div id="resultSection" class="result-section" style="display: none;">
+                    <h3>✅ Файл успешно загружен!</h3>
+                    <div class="result-info">
+                        <p><strong>Имя файла:</strong> <span id="resultFileName"></span></p>
+                        <p><strong>Размер:</strong> <span id="resultFileSize"></span></p>
+                    </div>
+                    <div class="link-section">
+                        <label for="downloadLink">Ссылка на скачивание:</label>
+                        <div class="link-container">
+                            <input type="text" id="downloadLink" readonly>
+                            <button id="copyBtn" class="btn btn-secondary">Копировать</button>
+                        </div>
+                    </div>
+                    <a id="downloadBtn" href="#" target="_blank" class="btn btn-success">Скачать файл</a>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <h2>Статистика</h2>
+                <button id="refreshStatsBtn" class="btn btn-secondary">Обновить статистику</button>
+                <div id="statsContent" class="stats-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
